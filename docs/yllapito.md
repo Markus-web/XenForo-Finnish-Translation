@@ -42,6 +42,7 @@ Tarvitset XenForo-asennuksen uudesta versiosta ja Python 3.9:n tai uudemman. Kor
 6. Tuo paketti testifoorumille ja katso ainakin etusivu, ketju, viestin kirjoitus, yksityisviestit, rekisteröityminen, tilin asetukset, hallintapaneeli ja yksi sähköposti.
 7. Päivitä `CHANGELOG.md` ja README:n versiotiedot.
 8. Tee julkaisu.
+9. Päivitä XenForon resurssisivu: tekstit ovat tiedostossa [xenforo-resurssi.md](xenforo-resurssi.md).
 
 `puuttuvat.csv` sisältää XenForon englanninkielistä tekstiä. Älä lisää sitä repositorioon.
 
