@@ -5,6 +5,7 @@
   puuttuvat  kirjoittaa kääntämättömät ja vanhentuneet fraasit CSV-tiedostoon
   tuo        vie CSV-tiedoston suomennokset kielipakettiin
   vertaa     kertoo, mitä fraaseja kahden XenForo-version välillä muuttui
+  erot       luettelee samat englannin tekstit, jotka on suomennettu eri tavoin
 
 Englanninkielinen lähde on XenForo-asennuksen kansio tai sen phrases.xml-tiedosto
 (install/data/phrases.xml, src/addons/*/_data/phrases.xml). XenForon englanninkieliset
@@ -176,6 +177,16 @@ def tarkista(polku, englanti=None, poikkeukset=frozenset()):
     return virheet, varoitukset, tiedot
 
 
+def suomennoserot(englanti, fraasit, lisaosat=('XF', 'XFES')):
+    """Palauttaa {englanti: {suomennos: esimerkkifraasi}}, kun samalle tekstille on monta suomennosta."""
+    tulos = collections.defaultdict(dict)
+    for f in fraasit:
+        e = englanti.get(f.otsikko)
+        if e and e.lisaosa in lisaosat:
+            tulos[e.teksti.strip().lower()].setdefault(f.teksti.strip().lower(), f.otsikko)
+    return {e: s for e, s in sorted(tulos.items()) if len(s) > 1}
+
+
 def puuttuvat(polku, englanti, lisaosa=None):
     """Palauttaa CSV-rivit fraaseista, jotka puuttuvat tai joiden englanti on muuttunut."""
     oma = {f.otsikko: f for f in lue(polku)[1]}
@@ -231,6 +242,8 @@ def main(argv=None):
     a = ali.add_parser('vertaa')
     a.add_argument('vanha')
     a.add_argument('uusi')
+    a = ali.add_parser('erot')
+    a.add_argument('--englanti', required=True)
     o = p.parse_args(argv)
 
     if o.komento == 'tarkista':
@@ -258,6 +271,12 @@ def main(argv=None):
             print('HYLÄTTY', h)
         print(f'{len(muutetut)} muutettu, {len(hylatyt)} hylätty')
         return 1 if hylatyt else 0
+    if o.komento == 'erot':
+        erot = suomennoserot(lue_englanti(o.englanti), lue(o.paketti)[1])
+        for e, suomennokset in erot.items():
+            print(f'{e[:60]!r}:', ' / '.join(f'{s[:45]} ({t})' for s, t in suomennokset.items()))
+        print(f'{len(erot)} tekstiä, joilla on monta suomennosta')
+        return 0
     vanha, uusi = lue_englanti(o.vanha), lue_englanti(o.uusi)
     for nimi, joukko in (('UUSI', uusi.keys() - vanha.keys()), ('POISTETTU', vanha.keys() - uusi.keys()),
                          ('MUUTETTU', {k for k in uusi.keys() & vanha.keys() if uusi[k].teksti != vanha[k].teksti})):

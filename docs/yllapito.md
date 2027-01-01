@@ -39,10 +39,24 @@ Tarvitset XenForo-asennuksen uudesta versiosta ja Python 3.9:n tai uudemman. Kor
    python3 tools/kielipaketti.py tarkista --englanti /polku/xenforo
    ```
 
-6. Tuo paketti testifoorumille ja katso ainakin etusivu, ketju, viestin kirjoitus, yksityisviestit, rekisteröityminen, tilin asetukset, hallintapaneeli ja yksi sähköposti.
+6. Aja tuonti testifoorumilla. Testi tuo paketin XenForon omalla tuonnilla, vertaa jokaista fraasia ja poistaa testikielen. Se suostuu vain paikalliseen foorumiin:
+
+   ```sh
+   php tools/testituonti.php /polku/xenforo
+   ```
+
+   Aja se samalla käyttäjällä kuin foorumi, tarvittaessa kontissa. Katso sen jälkeen selaimella ainakin etusivu, ketju, viestin kirjoitus, yksityisviestit, rekisteröityminen, tilin asetukset, hallintapaneeli ja yksi sähköposti.
 7. Päivitä `CHANGELOG.md` ja README:n versiotiedot.
 8. Tee julkaisu.
 9. Päivitä XenForon resurssisivu: tekstit ovat tiedostossa [xenforo-resurssi.md](xenforo-resurssi.md).
+
+### Apuna kääntämisessä
+
+| Komento | Milloin |
+|---|---|
+| `python3 tools/cldr.py --englanti /polku/xenforo emojit.csv` | XenForoon tuli uusia emojeja. Vie tulos komennolla `tuo` |
+| `python3 tools/kielipaketti.py erot --englanti /polku/xenforo` | Samalle englannin tekstille on monta suomennosta. Osa on oikein: verbi ja substantiivi voivat erota |
+| `python3 tools/oikoluku.py` | Kirjoitusvirheiden etsintä. Vaatii Voikon. Listalla on myös oikeita lainasanoja |
 
 `puuttuvat.csv` sisältää XenForon englanninkielistä tekstiä. Älä lisää sitä repositorioon.
 

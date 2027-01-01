@@ -1,5 +1,7 @@
 """Työkalun testit: python3 -m unittest discover tests"""
 import csv
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -7,7 +9,9 @@ from pathlib import Path
 
 JUURI = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(JUURI / 'tools'))
+import cldr  # noqa: E402
 import kielipaketti as k  # noqa: E402
+import oikoluku  # noqa: E402
 import uusi_versio  # noqa: E402
 
 MAARITTEET = {'title': 'Finnish (FI)', 'language_code': 'fi-FI', 'export_version': '2', 'base_version_id': '1'}
@@ -73,6 +77,11 @@ class Testit(unittest.TestCase):
         k.tuo(self.polku, [('b', 'Hei {name}')], englanti)
         self.assertEqual([], list(k.puuttuvat(self.polku, englanti)))
 
+    def test_sama_englanti_eri_suomennos(self):
+        englanti = {e.otsikko: e for e in (f('a', 'Save'), f('b', 'save'), f('c', 'New'), f('d', 'Save', 'Tekija/Osa'))}
+        fraasit = [f('a', 'Tallenna'), f('b', 'Säilytä'), f('c', 'Uusi'), f('d', 'Talleta')]
+        self.assertEqual({'save': {'tallenna': 'a', 'säilytä': 'b'}}, k.suomennoserot(englanti, fraasit))
+
     def test_englanti_luetaan_asennuksesta(self):
         juuri = Path(self.kansio.name)
         for polku, otsikko in (('install/data', 'ydin'), ('src/addons/Tekija/Osa/_data', 'osa')):
@@ -109,6 +118,30 @@ class UusiVersio(unittest.TestCase):
 
     def test_versiotunnus(self):
         self.assertEqual((2, 3, 14), uusi_versio.paketin_versio('2031470'))
+
+
+class Cldr(unittest.TestCase):
+    def test_nimet(self):
+        fraasit = {'emoji.grin': 'Grinning face', 'emoji.flag_fi': 'Flag: Finland', 'emoji.x': 'Unknown',
+                   'emoji.man': 'Man: beard: light'}
+        tulos = cldr.suomenna(fraasit, {'1': 'grinning face', '2': 'man: beard: light'},
+                              {'1': 'virnistävä naama', '2': 'mies: parta: vaalea'}, {'FI': 'Suomi'})
+        self.assertEqual({'emoji.grin': 'Virnistävä naama', 'emoji.flag_fi': 'Lippu: Suomi',
+                          'emoji.man': 'Mies: parta, vaalea'}, tulos)
+
+
+class Oikoluku(unittest.TestCase):
+    def test_vain_suomen_sanat(self):
+        self.assertEqual(['ja', 'ääkköset'],
+                         oikoluku.sanat('<b class="iso">Hei</b> {name} ja ääkköset https://a.fi/x <code>php</code> src/XF.php'))
+
+
+class Testituonti(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('php'), 'php puuttuu')
+    def test_syntaksi_ja_puuttuva_xenforo(self):
+        tiedosto = str(JUURI / 'tools/testituonti.php')
+        self.assertEqual(0, subprocess.run(['php', '-l', tiedosto], capture_output=True).returncode)
+        self.assertEqual(2, subprocess.run(['php', tiedosto, str(JUURI)], capture_output=True).returncode)
 
 
 if __name__ == '__main__':

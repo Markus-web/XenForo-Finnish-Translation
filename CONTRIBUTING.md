@@ -19,7 +19,7 @@ Kiitos avusta. Pienikin korjaus auttaa kaikkia suomenkielisiä XenForo-foorumeit
    Jos sinulla on XenForo-asennus, lisää `--englanti /polku/xenforo`. Silloin työkalu vertaa myös paikkamerkit ja tagit englantiin.
 4. Lähetä pull request. Yksi aihe kerrallaan, esimerkiksi yksi lisäosa.
 
-Suuremman määrän fraaseja käännät helpoimmin taulukkona: katso [ylläpitosuunnitelma](docs/yllapito.md).
+Suuremman määrän fraaseja käännät helpoimmin taulukkona: katso [ylläpitosuunnitelma](docs/yllapito.md). Työkalut ja säännöt ovat koottuna tiedostossa [AGENTS.md](AGENTS.md).
 
 ## Mitä ei oteta mukaan
 
