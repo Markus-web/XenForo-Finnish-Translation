@@ -2,7 +2,7 @@
 
 Julkaisun numero on `v<XenForo-versio>-<järjestysnumero>`.
 
-## v2.3.14-1
+## v2.3.14-1 (2027-01-01)
 
 Koko paketti on luettu läpi ja korjattu. Noin 10 400 fraasin teksti muuttui.
 
