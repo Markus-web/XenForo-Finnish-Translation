@@ -1,6 +1,7 @@
 name: Pyydä lisäosan suomennosta
 description: Ehdota lisäosaa, jonka fraasit puuttuvat tai ovat osittain englanniksi
 title: "[lisäosa] "
+labels: ["lisäosa"]
 body:
   - type: input
     id: addon

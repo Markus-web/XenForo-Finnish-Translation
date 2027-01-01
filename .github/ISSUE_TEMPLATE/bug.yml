@@ -1,7 +1,7 @@
 name: Käännösvirhe tai puuttuva fraasi
 description: Ilmoita väärästä, puuttuvasta tai rikkinäisestä suomennoksesta
 title: "[käännös] "
-labels: []
+labels: ["käännösvirhe"]
 body:
   - type: textarea
     id: problem

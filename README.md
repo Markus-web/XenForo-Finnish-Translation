@@ -1,5 +1,9 @@
 # XenForo suomeksi | XenForo Finnish Translation
 
+[![Uusin julkaisu](https://img.shields.io/github/v/release/Markus-web/XenForo-Finnish-Translation?label=julkaisu)](https://github.com/Markus-web/XenForo-Finnish-Translation/releases/latest)
+[![Tarkistus](https://github.com/Markus-web/XenForo-Finnish-Translation/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Markus-web/XenForo-Finnish-Translation/actions/workflows/validate.yml)
+[![Lataukset](https://img.shields.io/github/downloads/Markus-web/XenForo-Finnish-Translation/total?label=lataukset)](https://github.com/Markus-web/XenForo-Finnish-Translation/releases)
+
 Suomenkielinen kielipaketti [XenForo](https://xenforo.com/)-foorumille. Julkinen sivusto, sähköpostit ja hallintapaneeli toimivat suomeksi. Mukana on myös yli 30 lisäosan suomennos.
 
 *Finnish language pack for XenForo 2.3, covering the core, Enhanced Search and more than 30 add-ons. Issues in English are welcome.*
@@ -91,7 +95,7 @@ XenForo Media Gallery ja Resource Manager puuttuvat vielä. Jos sinulla on niihi
 
 ## Tekijätieto alatunnisteessa
 
-Paketti lisää alatunnisteeseen linkin paketin tekijään (fraasi `extra_copyright`). Voit tyhjentää sen alakielessä: **Languages > Phrases**, hae `extra_copyright`.
+Paketti lisää alatunnisteeseen linkin paketin tekijään (fraasi `extra_copyright`). Saat poistaa sen. Tyhjennä fraasi alakielessä: **Languages > Phrases**, hae `extra_copyright`.
 
 ## Osallistuminen
 

@@ -1,0 +1,28 @@
+name: Uusi XenForo-versio
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  tarkista:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Vertaa uusimpaan versioon
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          versio=$(python3 tools/uusi_versio.py)
+          if [ -z "$versio" ]; then echo "Paketti on ajan tasalla."; exit 0; fi
+          otsikko="Päivitä kielipaketti: XenForo $versio"
+          if gh issue list --state all --label "uusi versio" --limit 200 --json title --jq '.[].title' | grep -qxF "$otsikko"; then
+            echo "Ilmoitus on jo olemassa."; exit 0
+          fi
+          gh issue create --title "$otsikko" --label "uusi versio" \
+            --body "XenForo $versio on julkaistu. Ohje: [ylläpitosuunnitelma](https://github.com/$GITHUB_REPOSITORY/blob/main/docs/yllapito.md)."

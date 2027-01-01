@@ -15,6 +15,8 @@ README kertoo, mikä lisäosa kuuluu mihinkin tasoon. XenForo Media Gallery ja R
 
 ## Kun uusi XenForo-versio ilmestyy
 
+Työnkulku `uusi-versio.yml` lukee XenForon tiedotteet kerran viikossa ja avaa ilmoituksen, kun paketti on uusinta vakaata versiota vanhempi. GitHub pysäyttää ajastuksen, jos repositoriossa ei ole muutoksia 60 päivään. Silloin sen voi käynnistää uudelleen Actions-välilehdeltä.
+
 Tarvitset XenForo-asennuksen uudesta versiosta ja Python 3.9:n tai uudemman. Korvaa `/polku/xenforo` asennuksen kansiolla.
 
 1. Katso, mitä puuttuu tai on muuttunut:
@@ -60,11 +62,12 @@ Tagi on muotoa `v<XenForo-versio>-<järjestysnumero>`, esimerkiksi `v2.3.14-1`. 
 | Uusi vakaa XenForo-versio | Julkaisu kahden viikon kuluessa |
 | Ilmoitus rikkinäisestä merkistä tai väärästä merkityksestä | Korjaus seuraavaan korjausjulkaisuun |
 | Kolmen kuukauden välein | Lisäosien fraasien tarkistus ja avoimien ilmoitusten läpikäynti |
-| XenForo 3.0 | Oma haara ensimmäisestä beetasta alkaen |
+| XenForo 2.4 | Oma haara ensimmäisestä ladattavasta beetasta alkaen, julkaisu vakaan version jälkeen |
 
 ## Seuraavaksi
 
-1. Käännä ThemeHouse User Criteria, Donate ja Install & Upgrade, jos joku käyttää niitä ja voi testata.
-2. Etsi lisenssin omistaja, joka auttaa Media Galleryn ja Resource Managerin kanssa.
-3. Ilmoita paketti XenForon yhteisön resursseihin.
-4. Pyydä muilta suomenkielisiltä foorumeilta palautetta termeistä.
+1. Valmistele XenForo 2.4. XenForon oma yhteisö käyttää sitä jo (24.12.2026), mutta vakaata versiota ei ole vielä julkaistu.
+2. Käännä ThemeHouse User Criteria, Donate ja Install & Upgrade, jos joku käyttää niitä ja voi testata.
+3. Etsi lisenssin omistaja, joka auttaa Media Galleryn ja Resource Managerin kanssa.
+4. Ilmoita paketti XenForon yhteisön resursseihin.
+5. Pyydä muilta suomenkielisiltä foorumeilta palautetta termeistä.

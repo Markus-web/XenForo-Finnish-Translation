@@ -8,6 +8,7 @@ from pathlib import Path
 JUURI = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(JUURI / 'tools'))
 import kielipaketti as k  # noqa: E402
+import uusi_versio  # noqa: E402
 
 MAARITTEET = {'title': 'Finnish (FI)', 'language_code': 'fi-FI', 'export_version': '2', 'base_version_id': '1'}
 
@@ -96,6 +97,18 @@ class Testit(unittest.TestCase):
         self.assertEqual(0, k.main([*yhteiset, 'tuo', '--englanti', str(englanti), str(taulukko)]))
         self.assertEqual(['a', 'b'], [x.otsikko for x in k.lue(self.polku)[1]])
         self.assertEqual(0, k.main([*yhteiset, 'tarkista', '--englanti', str(englanti)]))
+
+
+class UusiVersio(unittest.TestCase):
+    def test_vain_vakaat_julkaisut(self):
+        otsikot = ('XenForo 2.3.14 and Add-ons Released (Includes Security Fixes)', 'Welcome to XenForo 2.4',
+                   'XenForo 2.3.11 &amp; Add-ons Released', 'XenForo 2.4.0 Beta 1 Released',
+                   'Security updates for XenForo (2.2.0 to 2.3.12)')
+        rss = '<rss>' + ''.join(f'<item><title>{o}</title></item>' for o in otsikot) + '</rss>'
+        self.assertEqual([(2, 3, 14), (2, 3, 11)], uusi_versio.versiot(rss))
+
+    def test_versiotunnus(self):
+        self.assertEqual((2, 3, 14), uusi_versio.paketin_versio('2031470'))
 
 
 if __name__ == '__main__':
