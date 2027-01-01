@@ -10,7 +10,15 @@ Päivitä tekstit jokaisen julkaisun yhteydessä. Sivusto on englanninkielinen.
 - **Tag line:** Finnish (fi-FI) language pack for XenForo 2.3, Enhanced Search and 32 add-ons
 - **Version:** 2.3.14-1
 - **External download URL:** https://github.com/Markus-web/XenForo-Finnish-Translation/releases/latest
+- **Compatible XF 2.x versions:** 2.3
+- **License:** MIT License
+- **Visible branding:** Yes, but removable without payment
 - **Additional information URL:** https://github.com/Markus-web/XenForo-Finnish-Translation
+- **Alternative support URL:** https://github.com/Markus-web/XenForo-Finnish-Translation/issues
+
+Kuvaus, FAQ ja perustiedot päivitettiin 1.1.2027. Versionumero vaihtuu vain lomakkeella **Post an update**.
+
+Vaihda editori BB-kooditilaan (`[ ]`) ennen liittämistä. Vaihda FAQ-kentän editori takaisin tavalliseen tilaan ennen tallennusta: BB-kooditilassa FAQ:n muutos ei tallentunut. Tarkista sivu tallennuksen jälkeen.
 
 ## Kuvaus (Overview)
 
@@ -21,7 +29,7 @@ Päivitä tekstit jokaisen julkaisun yhteydessä. Sivusto on englanninkielinen.
 [LIST]
 [*]XenForo 2.3.14 core: every phrase in Finnish
 [*]XenForo Enhanced Search 2.3.14: every phrase in Finnish
-[*]32 add-ons, including UI.X, Siropu Chat, Ads Manager Lite, App for Cloudflare, s9e Media Sites, and add-ons by Xon and AndyB. [URL='https://github.com/Markus-web/XenForo-Finnish-Translation#mukana-olevat-lisäosat']Full list with versions[/URL]
+[*]32 add-ons, listed below
 [*]About 16,100 phrases in total
 [/LIST]
 Media Gallery and Resource Manager are not included yet. If you have a license and can help, please get in touch.
@@ -37,11 +45,49 @@ The child language keeps your changes safe when you update the pack.
 [HEADING=2]Updating[/HEADING]
 [B]Important:[/B] "Overwrite language" first deletes every phrase in the language you overwrite, including your own edits. Export your current language before you update, and keep your own changes in a child language.
 
+[HEADING=2]Included add-ons[/HEADING]
+[LIST]
+[*][B]AndyB:[/B] Auto close, Auto close by prefix, Calendar, Direct message search plus, Email log, Forum statistics plus, History, Inactive members, Link manager, Members recently online, Most posts, Trader, Weekly newsletter
+[*][B]Xon:[/B] Alert Improvements, Attachment Improvements, Email Queuing Enhancements, Search Improvements, Standard Library, User Mentions Improvements, Word Count Search
+[*][B]Siropu:[/B] Ads Manager Lite, Chat
+[*][B]ThemeHouse:[/B] UI.X, Holidays
+[*][B]Others:[/B] App for Cloudflare (DigitalPoint), Known Bots (Hampel), Media Sites (s9e), Moderator Panel (Andrew), Add-on Update Notifier (MaZ), Change Content Owner or Date (TickTackk), Direct Message Button (BassMan), What's New Tweak (MrJinx)
+[/LIST]
+The checked version of each add-on is in the [URL='https://github.com/Markus-web/XenForo-Finnish-Translation#mukana-olevat-lisäosat']full list on GitHub[/URL].
+
+[HEADING=2]License and footer credit[/HEADING]
+The pack is free and MIT licensed. It adds a small credit link to the footer. To remove it, empty the phrase [ICODE]extra_copyright[/ICODE] in your child language.
+
 [HEADING=2]Support[/HEADING]
-Report a wrong or missing translation on [URL='https://github.com/Markus-web/XenForo-Finnish-Translation/issues/new/choose']GitHub[/URL] or in the discussion thread, in Finnish or English. The pack is free and MIT licensed.
+Report a wrong or missing translation on [URL='https://github.com/Markus-web/XenForo-Finnish-Translation/issues/new/choose']GitHub[/URL] or in the discussion thread, in Finnish or English.
 
 [HEADING=2]Suomeksi[/HEADING]
 Suomenkielinen kielipaketti XenForo 2.3:lle: julkinen sivusto, sähköpostit ja hallintapaneeli. Ohjeet, sanasto ja virheilmoitukset löytyvät [URL='https://github.com/Markus-web/XenForo-Finnish-Translation']GitHubista[/URL].
+```
+
+## FAQ
+
+```bbcode
+[B]I get "Please upload a valid language XML file".[/B]
+The file is about 2.9 MB. Set [ICODE]upload_max_filesize[/ICODE] and [ICODE]post_max_size[/ICODE] in PHP to at least 5M, restart PHP and try again.
+
+[B]Some text is still in English.[/B]
+Check that the user's language is Finnish and that the template rebuild has finished. The add-on may also be missing from the pack. You can request it on [URL='https://github.com/Markus-web/XenForo-Finnish-Translation/issues/new/choose']GitHub[/URL].
+
+[B]My own changes disappeared after an update.[/B]
+"Overwrite language" deletes every phrase in that language first. Import the copy you exported as a new language, and move your changes to a child language under Finnish (FI).
+
+[B]Can I use the pack with an older XenForo 2.3 version?[/B]
+Yes. The import shows a version warning, and you can continue. Extra phrases do no harm.
+
+[B]Dates look too long.[/B]
+Overwriting does not change the date format. In the language options, set the date format and the short date format to [ICODE]j.n.Y[/ICODE].
+
+[B]How do I remove the footer credit?[/B]
+Empty the phrase [ICODE]extra_copyright[/ICODE] in your child language.
+
+[HEADING=2]Suomeksi[/HEADING]
+Jos tuonti antaa virheen "Please upload a valid language XML file", nosta PHP:n [ICODE]upload_max_filesize[/ICODE] ja [ICODE]post_max_size[/ICODE] vähintään arvoon 5M ja käynnistä PHP uudelleen. Muut ohjeet ovat suomeksi [URL='https://github.com/Markus-web/XenForo-Finnish-Translation#vianmääritys']GitHubissa[/URL].
 ```
 
 ## Päivitysviesti (Post an update)

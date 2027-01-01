@@ -70,5 +70,4 @@ Tagi on muotoa `v<XenForo-versio>-<järjestysnumero>`, esimerkiksi `v2.3.14-1`. 
 1. Valmistele XenForo 2.4. XenForon oma yhteisö käyttää sitä jo (24.12.2026), mutta vakaata versiota ei ole vielä julkaistu.
 2. Käännä ThemeHouse User Criteria, Donate ja Install & Upgrade, jos joku käyttää niitä ja voi testata.
 3. Etsi lisenssin omistaja, joka auttaa Media Galleryn ja Resource Managerin kanssa.
-4. Ilmoita paketti XenForon yhteisön resursseihin.
-5. Pyydä muilta suomenkielisiltä foorumeilta palautetta termeistä.
+4. Pyydä muilta suomenkielisiltä foorumeilta palautetta termeistä.
