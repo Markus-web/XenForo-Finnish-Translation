@@ -1,0 +1,29 @@
+name: Pyydä lisäosan suomennosta
+description: Ehdota lisäosaa, jonka fraasit puuttuvat tai ovat osittain englanniksi
+title: "[lisäosa] "
+body:
+  - type: input
+    id: addon
+    attributes:
+      label: Lisäosan nimi ja addon_id
+      placeholder: "ThemeHouse/UserCriteria"
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Linkki lisäosan sivulle
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Lisäosan ja XenForon versio
+      placeholder: "1.2.0, XenForo 2.3.14"
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Apu
+      description: Älä liitä maksullisen lisäosan tiedostoja tähän. Ilmoitukset ovat julkisia.
+      options:
+        - label: Voin auttaa kääntämisessä tai tarkistamisessa

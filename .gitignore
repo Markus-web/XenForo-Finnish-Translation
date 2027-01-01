@@ -5,3 +5,9 @@ Thumbs.db
 *~
 .idea/
 .vscode/
+
+# XenForon englanninkielinen sisältö ja työtiedostot
+*.csv
+phrases.xml
+language-English*.xml
+__pycache__/

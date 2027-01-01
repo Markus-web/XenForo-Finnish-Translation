@@ -1,0 +1,70 @@
+# Ylläpitosuunnitelma
+
+Tavoite: jokaiselle vakaalle XenForo 2.3 -versiolle on täysi suomennos, ja virheet korjataan nopeasti.
+
+## Mitä tuetaan
+
+| Taso | Sisältö | Lupaus |
+|---|---|---|
+| 1 | XenForo-ydin ja XenForo Enhanced Search | Kaikki fraasit suomeksi, tarkistetaan jokaisessa julkaisussa |
+| 2 | Lisäosat, jotka ovat käytössä testifoorumilla | Kaikki fraasit suomeksi, päivitetään julkaisun yhteydessä |
+| 3 | Muut XenForo 2 -lisäosat | Mukana se, mikä on käännetty. Täydennetään pyynnöstä |
+| - | XenForo 1 | Ei tueta. Vanhat fraasit ovat julkaisussa v2.3.12-1 |
+
+README kertoo, mikä lisäosa kuuluu mihinkin tasoon. XenForo Media Gallery ja Resource Manager puuttuvat, koska niiden englanninkielisiä fraaseja ei ole ollut käytettävissä. Kumpikin voidaan lisätä, kun joku lisenssin omistaja auttaa kääntämisessä.
+
+## Kun uusi XenForo-versio ilmestyy
+
+Tarvitset XenForo-asennuksen uudesta versiosta ja Python 3.9:n tai uudemman. Korvaa `/polku/xenforo` asennuksen kansiolla.
+
+1. Katso, mitä puuttuu tai on muuttunut:
+
+   ```sh
+   python3 tools/kielipaketti.py puuttuvat --englanti /polku/xenforo puuttuvat.csv
+   ```
+
+2. Kirjoita suomennokset taulukon sarakkeeseen `suomi`. Noudata [tyyliopasta](tyyliopas.md). Poista rivit, joita et käännä. Jos vanha suomennos on yhä oikein, jätä se riville: tuonti merkitsee sen ajantasaiseksi.
+3. Vie suomennokset pakettiin. Työkalu hylkää rivit, joiden paikkamerkit tai tagit eroavat englannista:
+
+   ```sh
+   python3 tools/kielipaketti.py tuo --englanti /polku/xenforo puuttuvat.csv
+   ```
+
+4. Päivitä kielipaketin alussa oleva `base_version_id`. Arvo on tiedoston `src/XF.php` kohdassa `$versionId`.
+5. Tarkista kaikki:
+
+   ```sh
+   python3 tools/kielipaketti.py tarkista --englanti /polku/xenforo
+   ```
+
+6. Tuo paketti testifoorumille ja katso ainakin etusivu, ketju, viestin kirjoitus, yksityisviestit, rekisteröityminen, tilin asetukset, hallintapaneeli ja yksi sähköposti.
+7. Päivitä `CHANGELOG.md` ja README:n versiotiedot.
+8. Tee julkaisu.
+
+`puuttuvat.csv` sisältää XenForon englanninkielistä tekstiä. Älä lisää sitä repositorioon.
+
+Komento `vertaa` näyttää, mitä kahden version välillä muuttui:
+
+```sh
+python3 tools/kielipaketti.py vertaa /polku/vanha /polku/uusi
+```
+
+## Julkaisu
+
+Tagi on muotoa `v<XenForo-versio>-<järjestysnumero>`, esimerkiksi `v2.3.14-1`. Korjausjulkaisu samalle XenForo-versiolle kasvattaa järjestysnumeroa. Kun tagi lähetetään GitHubiin, työnkulku `release.yml` tarkistaa paketin ja julkaisee tiedoston `language-Finnish-FI.xml`. Julkaisun teksti tulee `CHANGELOG.md`-tiedoston saman version kohdasta.
+
+## Tavoiteaikataulu
+
+| Milloin | Mitä |
+|---|---|
+| Uusi vakaa XenForo-versio | Julkaisu kahden viikon kuluessa |
+| Ilmoitus rikkinäisestä merkistä tai väärästä merkityksestä | Korjaus seuraavaan korjausjulkaisuun |
+| Kolmen kuukauden välein | Lisäosien fraasien tarkistus ja avoimien ilmoitusten läpikäynti |
+| XenForo 3.0 | Oma haara ensimmäisestä beetasta alkaen |
+
+## Seuraavaksi
+
+1. Käännä ThemeHouse User Criteria, Donate ja Install & Upgrade, jos joku käyttää niitä ja voi testata.
+2. Etsi lisenssin omistaja, joka auttaa Media Galleryn ja Resource Managerin kanssa.
+3. Ilmoita paketti XenForon yhteisön resursseihin.
+4. Pyydä muilta suomenkielisiltä foorumeilta palautetta termeistä.

@@ -1,31 +1,28 @@
 # Osallistuminen
 
-Kiitos avusta XenForon suomenkielisen kielipaketin ylläpidossa.
+Kiitos avusta. Pienikin korjaus auttaa kaikkia suomenkielisiä XenForo-foorumeita.
 
-## Fraasien muokkaus
+## Ilmoita virheestä
 
-1. Muokkaa tiedostoa `language-Finnish-(FI).xml`.
-2. Säilytä XML-rakenne: `title`, `addon_id`, `version_id`, `version_string` ja CDATA-sisältö.
-3. Älä muuta `title`- tai `addon_id`-kenttiä.
-4. Paikkamerkit `{...}` ja HTML/BB-koodi on pidettävä samoina kuin englanninkielisessä alkuperäisessä.
-5. Älä lisää emoji-merkkejä fraaseihin.
+[Avaa ilmoitus](https://github.com/Markus-web/XenForo-Finnish-Translation/issues/new/choose). Kerro XenForo-versio, missä teksti näkyy, nykyinen teksti ja ehdotuksesi. Fraasin tunnus (title) nopeuttaa korjausta, mutta se ei ole pakollinen. Voit kirjoittaa suomeksi tai englanniksi.
 
-## Pull request
+## Korjaa itse
 
-- Yksi selkeä aihe per PR (esim. yksi lisäosa tai yksi UI-alue).
-- Kuvaa lyhyesti: mikä muuttui ja miksi.
-- Testaa tuonti XenForo 2.3.x:ssä **Overwrite language** -valinnalla, jos mahdollista.
+1. Lue [tyyliopas](docs/tyyliopas.md). Siinä ovat sanasto ja säännöt merkeistä.
+2. Muokkaa tiedostoa `language-Finnish-(FI).xml`. Muuta vain `<![CDATA[...]]>`-osan sisältöä.
+3. Aja tarkistus. Se vaatii vain Python 3.9:n tai uudemman:
 
-## Issue
+   ```sh
+   python3 tools/kielipaketti.py tarkista
+   ```
 
-Kerro:
+   Jos sinulla on XenForo-asennus, lisää `--englanti /polku/xenforo`. Silloin työkalu vertaa myös paikkamerkit ja tagit englantiin.
+4. Lähetä pull request. Yksi aihe kerrallaan, esimerkiksi yksi lisäosa.
 
-- XenForo-versio
-- Lisäosan nimi ja `addon_id` (jos tiedossa)
-- Fraasin `title` (Phrase title hallinnassa)
-- Nykyinen suomi + ehdotettu korjaus
-- Missä teksti näkyy (julkinen sivu, hallinta, sähköposti)
+Suuremman määrän fraaseja käännät helpoimmin taulukkona: katso [ylläpitosuunnitelma](docs/yllapito.md).
 
-## Kieli
+## Mitä ei oteta mukaan
 
-README ja fraasit ovat suomeksi. Issue- ja PR-tekstit voivat olla suomeksi tai englanniksi.
+- XenForon tai lisäosien englanninkielisiä fraasitiedostoja. Ne ovat lisensoitua sisältöä.
+- Yksittäisen foorumin omia tekstejä: ketjujen etuliitteitä, valikoiden kohtia ja widgetien otsikoita. Tuonti korvaisi niillä muiden foorumien tekstit.
+- XenForo 1:n lisäosien fraaseja.

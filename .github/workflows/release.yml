@@ -1,0 +1,27 @@
+name: Julkaise
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  julkaise:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tarkista
+        run: |
+          python3 -m unittest discover tests
+          python3 tools/kielipaketti.py tarkista
+      - name: Julkaise
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAGI: ${{ github.ref_name }}
+        run: |
+          awk -v t="## $TAGI" 'index($0, t " ") == 1 || $0 == t {p=1; next} /^## /{p=0} p' CHANGELOG.md > julkaisu.md
+          grep -q '[^[:space:]]' julkaisu.md || { echo "CHANGELOG.md: kohta $TAGI puuttuu"; exit 1; }
+          cp "language-Finnish-(FI).xml" language-Finnish-FI.xml
+          gh release create "$TAGI" language-Finnish-FI.xml --title "$TAGI" --notes-file julkaisu.md --verify-tag

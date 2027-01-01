@@ -1,0 +1,4 @@
+# Fraasit, joita tarkistus ei vertaa englantiin. Kirjoita rivin loppuun syy.
+extra_copyright  # kielipaketin tekijätieto, englannissa tyhjä
+cookie_consent.third_party_label_nytimes  # palvelun nimi
+key_id_should_have_sign_in_with_apple_service_enabled_and_be  # palvelun nimi "Sign in with Apple"

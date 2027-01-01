@@ -14,7 +14,7 @@ body:
     id: xf_version
     attributes:
       label: XenForo-versio
-      placeholder: "2.3.12"
+      placeholder: "2.3.14"
     validations:
       required: true
   - type: input
